@@ -1,0 +1,14 @@
+# 临时构建产物
+*.unsigned
+*.v1tmp
+*.apk.idsig
+*.log
+*.tmp
+
+# Python
+__pycache__/
+*.pyc
+
+# 系统
+.DS_Store
+Thumbs.db

@@ -1,0 +1,33 @@
+RIFT-KSU 通用适配版 说明
+================================
+
+【更新内容】
+1. 适配 REDMI K Pad (turner) 的 OS4.0.3 与 OS4.0.4
+   - 两个系统版本内核一致：6.6.118-android15-8-gf72a02f47f4b-abogki551678766-4k
+   - 内核适配显示为合并标签：✓ turner OS4.0.3-4.0.4
+2. 内核匹配检测：内核不匹配时显示红色「当前版本不支持」并拦截提权，防止误用
+3. Root 方案精简：只保留 KernelSU，移除其他方案胶囊
+4. 不限 KernelSU 版本：任意版本均可（显示「任意版本」），不再写死 v3.3.1
+5. 内核前缀按版本独立配置，便于以后单独适配新内核
+
+【原理】
+- 提权链：Shizuku(shell) → CVE-2026-98260 (posix cpu timer UAF) → khleak root --daemon → ksud insmod kernelsu.ko
+- khleak 的内核偏移(slide/task_struct/cred/slab)全部运行时从 kallsyms + kprobe 动态计算，不依赖 build id
+- KernelSU 的 ko 由 ksud 运行时 patch vermagic 加载，跨内核/跨版本通用
+
+【文件】
+- RIFT-KSU-4.0.3-4.0.4-通用适配版.apk  安装文件
+- rift404.jks  签名密钥（密码 rift404），后续更新需用同一密钥签名才能覆盖安装
+- 01-适配主界面.png  适配后的主界面截图
+- 02-提权成功日志.png  提权成功日志截图
+
+【使用方法】
+1. 设备开启 Shizuku 服务（无线调试或 root 启动）
+2. 安装本 APK（如已装旧版且签名不同，先卸载旧版）
+3. 打开 App，确认「内核适配」显示绿色 ✓
+4. 点击「开始提权」，等待 rootd 常驻即可
+
+【注意】
+- 本工具为沙盒/自有设备测试用途
+- 卸载重装会清除 App 数据；提权状态在 /data/adb 与 /data/local/tmp，不受影响
+- 升级系统后如内核变化导致显示红色，请联系适配者更新内核前缀
