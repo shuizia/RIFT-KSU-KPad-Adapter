@@ -1,8 +1,15 @@
 # RIFT-KSU · Redmi K Pad (turner) 通用适配版
 
+[![Release](https://img.shields.io/github/v/release/shuizia/RIFT-KSU-KPad-Adapter?style=flat-square)](https://github.com/shuizia/RIFT-KSU-KPad-Adapter/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Android%2017-blue.svg?style=flat-square)](#)
+[![Device](https://img.shields.io/badge/Device-Redmi%20K%20Pad-orange.svg?style=flat-square)](#)
+
 基于 **CVE-2026-98260**（posix cpu timer UAF）的一键提权工具适配项目，面向 Redmi K Pad（`turner` / `25079RPDCC`）。
 
 本仓库提供已适配、可直接安装的 APK，以及完整的分析与适配脚本。
+
+> ⚠️ 本项目仅用于**自有设备**与授权测试环境的技术研究。请遵守你所在地区的法律法规。
 
 ## ✨ 适配特性
 
@@ -28,7 +35,7 @@
 提权链：
 
 ```
-Shizuku (shell) 
+Shizuku (shell)
   → khleak (CVE-2026-98260, posix cpu timer UAF)
   → rootd 常驻 uid=0 + FULLCAP
   → ksud insmod kernelsu.ko
@@ -42,12 +49,7 @@ Shizuku (shell)
 
 ## 📦 下载与安装
 
-| 文件 | 说明 |
-|---|---|
-| [`releases/RIFT-KSU-4.0.3-4.0.4-universal.apk`](releases/RIFT-KSU-4.0.3-4.0.4-universal.apk) | 适配版 APK（v2/v3 签名） |
-| [`signing/rift404.jks`](signing/rift404.jks) | 签名密钥（密码 `rift404`） |
-
-> 原版与本版签名不同；若已安装旧版，需先卸载再安装。后续更新需使用同一密钥签名才能覆盖安装。
+从 [Releases 页面](https://github.com/shuizia/RIFT-KSU-KPad-Adapter/releases) 下载最新的 `RIFT-KSU-4.0.3-4.0.4-universal.apk`。
 
 使用步骤：
 
@@ -56,38 +58,60 @@ Shizuku (shell)
 3. 确认「内核适配」显示绿色 `✓`
 4. 点击「开始提权」，等待日志输出 `提权成功` 与 `uid=0(root)`
 
+> 本版签名与原版不同；若已安装旧版，需先卸载再安装。
+
+## ❓ FAQ
+
+**Q: 显示红色「当前版本不支持」怎么办？**
+
+A: 说明你的设备内核前缀不在已适配范围内。请把 `uname -r` 的输出和机型/系统版本反馈到 Issues，作者可以据此添加新的内核前缀。
+
+**Q: 支持其他机型吗？**
+
+A: 本项目针对 Redmi K Pad（turner）的内核验证。其他机型即使内核相近也未经测试，显示红色即表示不支持。
+
+**Q: 升级系统后失效了？**
+
+A: 系统升级若更换内核，需要重新适配。请提供新内核版本。
+
+**Q: KernelSU 版本有要求吗？**
+
+A: 没有。工具使用内置的 ko 模块并由 ksud 运行时适配，任意 KernelSU 版本均可。
+
 ## 📁 仓库结构
 
 ```
 .
 ├── releases/                 # 可安装 APK
-├── signing/                  # 签名密钥
-├── docs/
-│   ├── 适配说明.txt           # 详细适配说明
-│   └── screenshots/          # 效果截图
+├── docs/                     # 适配说明 + 效果截图
+│   ├── 适配说明.txt
+│   └── screenshots/
 ├── scripts/                  # 适配/构建脚本
-│   ├── build_final.py        # 基础适配 APK 生成（v1 签名原型）
+│   ├── build_final.py        # 基础适配 APK 生成
 │   ├── build_selector.py     # DEX 替换重打包
-│   ├── replace_match.py      # matchKernel 独立内核前缀逻辑
-│   ├── remove_capsules.py    # 移除多余 Root 方案胶囊
-│   └── remove_ksu_version.py # 取消 KernelSU 版本写死
+│   ├── replace_match.py      # 内核匹配逻辑
+│   ├── remove_capsules.py    # 精简 Root 方案
+│   └── remove_ksu_version.py # 取消 KSU 版本写死
 └── analysis/                 # 逆向分析脚本与 smali
     ├── quick_manifest.py     # payload.bin manifest 解析
-    ├── extract_ops*.py       # OTA 分区提取尝试
+    ├── extract_ops*.py       # OTA 分区提取
     ├── binary_intel.py       # native 库字符串提取
     ├── khleak_deep.py        # 利用库内核依赖分析
     ├── ko_vermagic.py        # KernelSU ko vermagic 解析
-    ├── MainActivity.smali    # 适配后的核心 Activity
-    └── KernelSelector.smali  # 版本选择组件（历史）
+    └── MainActivity.smali    # 适配后的核心 Activity
 ```
 
-## ⚠️ 注意事项
+## ⚠️ 风险提示
 
-- 本项目用于自有设备与沙盒环境的技术研究。
-- 升级系统后若内核变化导致显示红色「当前版本不支持」，说明内核前缀变化，需要重新适配。
-- 提权状态位于 `/data/adb` 与 `/data/local/tmp`，卸载重装 App 不影响。
+- 提权操作会修改系统状态（`/data/adb`、`/data/local/tmp`），可能导致设备保修失效或系统不稳定。
+- `/data/local/tmp` 权限会被持久修改（重启不恢复），使用完毕后可执行 `khleak restore`。
+- 请仅在你拥有完全控制权的设备上使用。作者不承担任何使用后果。
 
 ## 🙏 致谢
 
 - 原 RIFT-KSU 项目与 CVE-2026-98260 研究者
 - KernelSU / Shizuku 项目
+
+## 📄 License
+
+[MIT](LICENSE)
