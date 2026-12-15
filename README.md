@@ -19,6 +19,7 @@
 - ✅ 内核不匹配时显示红色「当前版本不支持」并拦截提权，避免误用
 - ✅ Root 方案只保留 KernelSU，界面精简
 - ✅ **不限 KernelSU 版本**，任意版本均可（不再写死 v3.3.1）
+- ✅ v1.1 动态适配：检测到设备已有 KernelSU 环境时，**不再注入内置 v331 内核模块**，避免管理器提示"需要更新内核"；没有 KSU 时才兜底加载内置模块
 
 ## 📷 效果预览
 
@@ -49,7 +50,7 @@ Shizuku (shell)
 
 ## 📦 下载与安装
 
-从 [Releases 页面](https://github.com/shuizia/RIFT-KSU-KPad-Adapter/releases) 下载最新的 `RIFT-KSU-4.0.3-4.0.4-universal.apk`。
+从 [Releases 页面](https://github.com/shuizia/RIFT-KSU-KPad-Adapter/releases) 下载最新的 `RIFT-KSU-4.0.3-4.0.4-v1.1-dynamic.apk`（推荐）。旧版 `universal.apk` 仍保留用于回退。
 
 使用步骤：
 
@@ -76,7 +77,7 @@ A: 系统升级若更换内核，需要重新适配。请提供新内核版本�
 
 **Q: KernelSU 版本有要求吗？**
 
-A: 没有。工具使用内置的 ko 模块并由 ksud 运行时适配，任意 KernelSU 版本均可。
+A: 没有。v1.1 会先检测设备是否已有 KernelSU：已有则直接复用，不覆盖内核模块版本；没有时才使用内置 ko 兜底加载。因此不会出现"需要更新内核"的版本冲突提示。
 
 ## 📁 仓库结构
 
