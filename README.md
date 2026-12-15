@@ -20,6 +20,7 @@
 - ✅ Root 方案只保留 KernelSU，界面精简
 - ✅ **不限 KernelSU 版本**，任意版本均可（不再写死 v3.3.1）
 - ✅ v1.1 动态适配：检测到设备已有 KernelSU 环境时，**不再注入内置 v331 内核模块**，避免管理器提示"需要更新内核"；没有 KSU 时才兜底加载内置模块
+- ✅ v1.2 内置模块升级到 **KernelSU v3.3.2（32767）**，配套 v3.3.2 管理器无版本提示
 
 ## 📷 效果预览
 
@@ -50,7 +51,9 @@ Shizuku (shell)
 
 ## 📦 下载与安装
 
-从 [Releases 页面](https://github.com/shuizia/RIFT-KSU-KPad-Adapter/releases) 下载最新的 `RIFT-KSU-4.0.3-4.0.4-v1.1-dynamic.apk`（推荐）。旧版 `universal.apk` 仍保留用于回退。
+从 [Releases 页面](https://github.com/shuizia/RIFT-KSU-KPad-Adapter/releases) 下载最新的 `RIFT-KSU-4.0.3-4.0.4-v1.2-ko332.apk`（推荐）。
+
+> **v1.2 配套 KernelSU 管理器版本：v3.3.2（32767）**。建议同时安装 [KernelSU v3.3.2 官方管理器](https://github.com/tiann/KernelSU/releases/download/v3.3.2/KernelSU_v3.3.2_32767-release.apk)，避免版本提示。旧版 `v1.1-dynamic.apk` / `universal.apk` 保留用于回退。
 
 使用步骤：
 
